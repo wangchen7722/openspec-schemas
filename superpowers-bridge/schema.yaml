@@ -22,38 +22,21 @@ description: >
 artifacts:
   - id: brainstorm
     generates: brainstorm.md
-    description: Collaborative design exploration using Superpowers brainstorming
+    description: Collaborative design exploration using Superpowers brainstorming.
     template: brainstorm.md
     instruction: |
-      PRECHECK — required skill availability:
-      Before invoking, confirm `superpowers:brainstorming` appears in
-      your available skills list. If missing, STOP and inform the user
-      that the Superpowers plugin must be installed (or that they can
-      explicitly opt to write brainstorm.md manually using the template
-      below). Do NOT silently fall back.
+      CHECK: Ensure `superpowers:brainstorming` appears in your
+      available skills list. If MISSING, STOP and tell the user the
+      Superpowers skills is required. NEVER SILENTLY SKIP.
 
-      Use the Skill tool to invoke **superpowers:brainstorming**.
+      Invoke `superpowers:brainstorming` via the Skill tool.
 
       IMPORTANT output redirection:
-      - Do NOT write to `docs/superpowers/specs/`. Instead, write the
-        brainstorming output directly to this change's `brainstorm.md`.
-      - brainstorm.md is a RAW CAPTURE — write the brainstorming
-        skill's full output as-is, without forcing any template
-        structure. The skill's natural output is typically a decision
-        log (background → decision chain Q1-Qn → design trade-offs),
-        but the format varies by conversation. Preserve the skill's
-        natural organization.
-      - Do NOT pre-fill design.md during this step. design.md is a
-        separate artifact that reorganizes brainstorm.md content into
-        structured sections (Context, Goals, Decisions, Risks,
-        Migration). That transformation happens in the design step.
-
-      The brainstorming skill will:
-      1. Explore project context
-      2. Ask clarifying questions (one at a time)
-      3. Propose 2-3 approaches with trade-offs
-      4. Present design sections for approval
-      5. Output the validated design
+      - Write the skill's complete output to `brainstorm.md` in this
+        change directory. DO NOT write the brainstorm output to
+        `docs/superpowers/specs/`.
+      - brainstorm.md is a RAW CAPTURE: preserve the skill's output
+        verbatim. DO NOT restructure, reformat, or impose a template.
     requires: []
 
   - id: proposal
